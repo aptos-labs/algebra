@@ -4,7 +4,7 @@ use core::marker::PhantomData;
 
 use crate::{Field, PrimeField};
 
-use digest::{core_api::{Block, BlockSizeUser}, FixedOutputReset, XofReader};
+use digest::{crypto_common::BlockSizeUser, FixedOutputReset, XofReader};
 use expander::Expander;
 
 use self::expander::ExpanderXmd;
@@ -38,13 +38,16 @@ pub trait HashToField<F: Field>: Sized {
 ///
 /// assert_eq!(field_elements.len(), 2);
 /// ```
-pub struct DefaultFieldHasher<H: FixedOutputReset + BlockSizeUser + Default + Clone, const SEC_PARAM: usize = 128> {
+pub struct DefaultFieldHasher<
+    H: FixedOutputReset + BlockSizeUser + Default + Clone,
+    const SEC_PARAM: usize = 128,
+> {
     expander: ExpanderXmd<H>,
     len_per_base_elem: usize,
 }
 
-impl<F: Field, H: FixedOutputReset + BlockSizeUser + Default + Clone, const SEC_PARAM: usize> HashToField<F>
-    for DefaultFieldHasher<H, SEC_PARAM>
+impl<F: Field, H: FixedOutputReset + BlockSizeUser + Default + Clone, const SEC_PARAM: usize>
+    HashToField<F> for DefaultFieldHasher<H, SEC_PARAM>
 {
     fn new(dst: &[u8]) -> Self {
         // The final output of `hash_to_field` will be an array of field
