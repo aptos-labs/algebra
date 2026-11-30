@@ -106,6 +106,7 @@ pub fn mont_config_helper(
             type F = Fp<MontBackend<#config_name, #limbs>, #limbs>;
 
             #[automatically_derived]
+            #[allow(unexpected_cfgs)]
             impl MontConfig<#limbs> for #config_name {
                 const MODULUS: B = #modulus;
 

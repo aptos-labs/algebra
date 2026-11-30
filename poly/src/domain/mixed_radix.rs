@@ -244,7 +244,7 @@ fn mixed_radix_fft_permute(
 }
 
 fn best_mixed_domain_size<F: FftField>(min_size: usize) -> usize {
-    let mut best = usize::max_value();
+    let mut best = usize::MAX;
     let small_subgroup_base_adicity = F::SMALL_SUBGROUP_BASE_ADICITY.unwrap();
     let small_subgroup_base = usize::try_from(F::SMALL_SUBGROUP_BASE.unwrap()).unwrap();
 
